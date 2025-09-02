@@ -1,0 +1,29 @@
+# version: "3"
+services:
+  notification-service:
+    build: .
+    container_name: notification-service
+    ports:
+      - "4004:4004"
+    environment:
+      - DB_HOST=notification-db
+      - DB_USER=root
+      - DB_PASSWORD=root
+      - DB_NAME=notification_db
+      - RABBITMQ_HOST=amqp://guest:guest@54.243.177.83:5672 # IP EC2 RabbitMQ
+      # - API_BASE: https://microtasker.my.id
+    depends_on:
+      - notification-db
+
+  notification-db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD=root
+      MYSQL_DATABASE=notification_db
+      # MYSQL_USER=user
+      # MYSQL_PASSWORD=secret
+    volumes:
+      - notification-data:/var/lib/mysql
+
+volumes:
+  notification-data:
